@@ -5,7 +5,7 @@
   "height": 1920,
   "captionY": 0.75,
   "captionSize": 0.066,
-  "captionColor": "#FFFFFF",
+  "captionColor": "#FFE600",
   "style": "cartoon",
   "scene": "crosswalk",
   "customMix": "out/custom_mix_v4.wav",

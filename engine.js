@@ -37,7 +37,7 @@ function drawCaptions(ctx, b, raw, W, H, story) {
   ctx.textAlign = 'left'
   ctx.lineJoin = 'round'
   const text = chunk.map((w) => w.word)
-  const space = ctx.measureText(' ').width
+  const space = Math.max(ctx.measureText(' ').width, size * 0.46)
   const widths = text.map((t) => ctx.measureText(t).width)
   const total = widths.reduce((a, b2) => a + b2, 0) + space * (text.length - 1)
   let x = (W - total) / 2
