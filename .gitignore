@@ -1,0 +1,12 @@
+.env
+*.env
+.env.*
+node_modules/
+stills/
+out/video.mp4
+out/bench.mp4
+out/_*
+audio/tracks/
+audio/build_mix*.py
+*.log
+.DS_Store

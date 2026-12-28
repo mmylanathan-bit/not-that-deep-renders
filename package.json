@@ -1,0 +1,15 @@
+{
+  "name": "faceless-video",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "preview": "node render.js preview",
+    "check": "node render.js check",
+    "stills": "node render.js stills",
+    "video": "node render.js video"
+  },
+  "dependencies": {
+    "puppeteer": "^25.16.0",
+    "three": "^0.187.0"
+  }
+}

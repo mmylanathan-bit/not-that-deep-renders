@@ -1,0 +1,103 @@
+{
+  "title": "Why 30 People Waited At An Empty Crosswalk",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "captionY": 0.75,
+  "captionSize": 0.066,
+  "captionColor": "#FFFFFF",
+  "style": "cartoon",
+  "scene": "crosswalk",
+  "customMix": "out/custom_mix_v4.wav",
+  "sound": {
+    "mood": "curious",
+    "bed": "city",
+    "music": false
+  },
+  "beats": [
+    {
+      "line": "If you put a broken red crosswalk sign on an empty road, thirty adults will stand there for twenty minutes.",
+      "style": "cartoon",
+      "scene": "crosswalk",
+      "light": "day",
+      "shot": "hook_signal"
+    },
+    {
+      "line": "You see, the whole main street was closed for construction all week. Not a single car for miles.",
+      "style": "cartoon",
+      "scene": "crosswalk",
+      "light": "day",
+      "shot": "drone_empty"
+    },
+    {
+      "line": "Still, the glowing red hand got stuck on. And nobody told the sidewalk.",
+      "style": "cartoon",
+      "scene": "crosswalk",
+      "light": "day",
+      "shot": "signal_close"
+    },
+    {
+      "line": "The first guy walked up, looked left, looked right, saw nothing — and stopped anyway.",
+      "style": "cartoon",
+      "scene": "crosswalk",
+      "light": "day",
+      "shot": "first_guy"
+    },
+    {
+      "line": "Two minutes later, a jogger stopped behind him. Then a businessman. Then twenty more.",
+      "style": "cartoon",
+      "scene": "crosswalk",
+      "light": "day",
+      "shot": "crowd_build"
+    },
+    {
+      "line": "People checked their watches, sighed loudly, and glared at the dead red light like it owed them money.",
+      "style": "cartoon",
+      "scene": "crosswalk",
+      "light": "golden",
+      "shot": "crowd_glare"
+    },
+    {
+      "line": "Then a guy wearing headphones strolled straight across the empty road without even looking up.",
+      "style": "cartoon",
+      "scene": "crosswalk",
+      "light": "golden",
+      "shot": "hero_cross"
+    },
+    {
+      "line": "Nobody moved a muscle.",
+      "style": "cartoon",
+      "scene": "crosswalk",
+      "light": "golden",
+      "shot": "crowd_freeze"
+    },
+    {
+      "line": "So, why didn't a single person cross an empty street?",
+      "style": "cartoon",
+      "scene": "crosswalk",
+      "light": "golden",
+      "shot": "act2_orbit"
+    },
+    {
+      "line": "Because in public, your brain isn't scared of getting hit by a car — it's scared of looking stupid.",
+      "style": "cartoon",
+      "scene": "crosswalk",
+      "light": "golden",
+      "shot": "overhead_crowd"
+    },
+    {
+      "line": "Breaking a useless rule takes courage when strangers are watching — even when it makes zero sense.",
+      "style": "cartoon",
+      "scene": "crosswalk",
+      "light": "golden",
+      "shot": "pole_behind"
+    },
+    {
+      "line": "And the best part? The pole wasn't even plugged in… and half of them waited for the next cycle anyway.",
+      "style": "cartoon",
+      "scene": "crosswalk",
+      "light": "golden",
+      "shot": "unplugged_cord"
+    }
+  ]
+}

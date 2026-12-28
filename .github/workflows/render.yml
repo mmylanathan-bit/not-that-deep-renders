@@ -1,0 +1,82 @@
+name: Render Not That Deep 1080p (10 Parallel Chunks)
+
+on:
+  workflow_dispatch:
+    inputs:
+      output_name:
+        description: "Output MP4 filename (without .mp4)"
+        required: false
+        default: "notthatdeep_video4_empty_crosswalk_1080p"
+
+jobs:
+  render_chunks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        chunk: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install FFmpeg & Chromium system deps
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2t64 || sudo apt-get install -y -qq ffmpeg libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2
+
+      - name: Install npm dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Render chunk ${{ matrix.chunk }} / 10 (1080x1920 @ 30fps)
+        run: node render_chunk.js --chunk ${{ matrix.chunk }} --chunks 10 --out out/chunk_${{ matrix.chunk }}.mp4
+
+      - name: Upload chunk artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ matrix.chunk }}
+          path: out/chunk_${{ matrix.chunk }}.mp4
+          retention-days: 3
+
+  stitch:
+    needs: render_chunks
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Install FFmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+
+      - name: Download all 10 chunks
+        uses: actions/download-artifact@v4
+        with:
+          pattern: chunk-*
+          merge-multiple: true
+          path: chunks
+
+      - name: Concat chunks & mux mastered studio audio
+        run: |
+          mkdir -p final
+          > chunks/list.txt
+          for i in 0 1 2 3 4 5 6 7 8 9; do
+            echo "file 'chunk_${i}.mp4'" >> chunks/list.txt
+          done
+          ffmpeg -v error -y -f concat -safe 0 -i chunks/list.txt -i out/custom_mix_v4.wav \
+            -c:v copy -c:a aac -b:a 320k -shortest -movflags +faststart \
+            "final/${{ github.event.inputs.output_name || 'notthatdeep_video4_empty_crosswalk_1080p' }}.mp4"
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_name,width,height,r_frame_rate -of default=noprint_wrappers=1 \
+            "final/${{ github.event.inputs.output_name || 'notthatdeep_video4_empty_crosswalk_1080p' }}.mp4"
+
+      - name: Upload final 1080p MP4 artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: notthatdeep-video4-1080p
+          path: final/*.mp4
+          retention-days: 30
